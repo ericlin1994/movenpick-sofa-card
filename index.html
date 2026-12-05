@@ -354,7 +354,7 @@ html.drag-scroll .wall img{cursor:zoom-in}
 
 /* 底部常駐列：sticky（in-flow，不用 fixed），捲到頁尾回到自然位置。LINE 1.4 倍寬、電話 1 倍。
    收起狀態只有 JS 加上 html.dock-idle 才會生效——JS 沒跑＝按鈕永遠顯示。 */
-.dock{position:sticky;bottom:0;z-index:30;margin-top:30px;display:grid;grid-template-columns:1.4fr 1fr;gap:10px;
+.dock{position:sticky;bottom:0;z-index:30;margin-top:30px;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px;
   padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
   background:linear-gradient(180deg,rgba(245,241,232,.82) 0%,rgba(245,241,232,.97) 40%);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
@@ -626,6 +626,7 @@ html.dock-idle .dock:focus-within{transform:none;opacity:1;pointer-events:auto}
   <nav class="dock" aria-label="快速聯絡">
     <a class="btn line" data-link="line" href="https://line.me/R/ti/p/%40816ifsxk"><img class="ic" src="img/icon-line-w-v2.png" alt="" width="19" height="19" aria-hidden="true">LINE 諮詢</a>
     <a class="btn tel" href="tel:+88633972191"><img class="ic" src="img/icon-tel-v1.png" alt="" width="19" height="19" aria-hidden="true">撥打電話</a>
+    <a class="btn" id="dockShare" href="https://movenpick.cardtaiwan.com/" target="_blank" rel="noopener" data-share-url="https://movenpick.cardtaiwan.com/"><img class="ic" src="img/icon-share-v1.png" alt="" width="19" height="19" aria-hidden="true">分享網站</a>
   </nav>
   <!-- DOCK_END -->
 </div>
@@ -2196,6 +2197,46 @@ function showOpenInLine(){
     window.addEventListener('pageshow', show);
     dock.addEventListener('focusin', show);
     show();          /* 載入時先顯示，靜止 1.5 秒後才收起 */
+  }catch(e){}
+})();
+
+/* dock「分享網站」：系統分享選單 → 退回複製連結。按鈕上顯示短暫狀態，不可無聲。 */
+(function(){
+  try{
+    var b = document.getElementById('dockShare');
+    if(!b) return;
+    var orig = '分享網站';
+    function flash(txt){
+      b.classList.add('is-share-flash');
+      /* 只換文字節點，icon 留著 */
+      var t = b.lastChild;
+      if(t && t.nodeType === 3) t.textContent = txt;
+      setTimeout(function(){ if(t && t.nodeType === 3) t.textContent = orig; b.classList.remove('is-share-flash'); }, 1600);
+    }
+    b.addEventListener('click', function(e){
+      var url = b.getAttribute('data-share-url') || location.href;
+      var title = document.title || '';
+      var meta = document.querySelector('meta[name="description"]');
+      var text = (meta && meta.getAttribute('content')) || '';
+      if(!url) return;                    /* 沒網址就讓預設 href 行為（開新分頁） */
+      e.preventDefault();
+      if(navigator.share){
+        navigator.share({title:title, text:text, url:url}).then(function(){
+          flash('已開啟分享');
+        }).catch(function(err){
+          if(err && err.name === 'AbortError') return;   /* 使用者取消，不吵 */
+          copyFallback(url);
+        });
+        return;
+      }
+      copyFallback(url);
+    });
+    function copyFallback(url){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){ flash('已複製連結'); },
+                                                function(){ flash('請長按複製'); });
+      } else { flash('請長按複製'); }
+    }
   }catch(e){}
 })();
 /* WD_JS_END */
