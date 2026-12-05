@@ -626,7 +626,7 @@ html.dock-idle .dock:focus-within{transform:none;opacity:1;pointer-events:auto}
   <nav class="dock" aria-label="快速聯絡">
     <a class="btn line" data-link="line" href="https://line.me/R/ti/p/%40816ifsxk"><img class="ic" src="img/icon-line-w-v2.png" alt="" width="19" height="19" aria-hidden="true">LINE 諮詢</a>
     <a class="btn tel" href="tel:+88633972191"><img class="ic" src="img/icon-tel-v1.png" alt="" width="19" height="19" aria-hidden="true">撥打電話</a>
-    <a class="btn" id="dockShare" href="https://www.movenpick.com.tw/" target="_blank" rel="noopener" data-share-url="https://www.movenpick.com.tw/"><img class="ic" src="img/icon-share-v1.png" alt="" width="19" height="19" aria-hidden="true">分享網站</a>
+    <a class="btn" id="dockShare" href="https://www.movenpick.com.tw/" target="_blank" rel="noopener" data-share-url="https://www.movenpick.com.tw/"><img class="ic" src="img/icon-share-v1.png" alt="" width="19" height="19" aria-hidden="true">官方網站</a>
   </nav>
   <!-- DOCK_END -->
 </div>
@@ -2200,12 +2200,12 @@ function showOpenInLine(){
   }catch(e){}
 })();
 
-/* dock「分享網站」：系統分享選單 → 退回複製連結。按鈕上顯示短暫狀態，不可無聲。 */
+/* dock「官方網站」：系統分享選單 → 退回複製連結。按鈕上顯示短暫狀態，不可無聲。 */
 (function(){
   try{
     var b = document.getElementById('dockShare');
     if(!b) return;
-    var orig = '分享網站';
+    var orig = '官方網站';
     function flash(txt){
       b.classList.add('is-share-flash');
       /* 只換文字節點，icon 留著 */
