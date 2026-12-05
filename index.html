@@ -354,13 +354,13 @@ html.drag-scroll .wall img{cursor:zoom-in}
 
 /* 底部常駐列：sticky（in-flow，不用 fixed），捲到頁尾回到自然位置。LINE 1.4 倍寬、電話 1 倍。
    收起狀態只有 JS 加上 html.dock-idle 才會生效——JS 沒跑＝按鈕永遠顯示。 */
-.dock{position:sticky;bottom:0;z-index:30;margin-top:30px;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px;
+.dock{position:sticky;bottom:0;z-index:30;margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
   padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
   background:linear-gradient(180deg,rgba(245,241,232,.82) 0%,rgba(245,241,232,.97) 40%);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border-top:1px solid rgba(37,48,67,.10);
   transition:transform .26s cubic-bezier(.4,0,.2,1),opacity .26s ease}
-.dock .btn{flex-direction:row;gap:8px;min-height:48px;padding:12px 8px;font-size:14px;font-weight:800}
+.dock .btn{flex-direction:row;gap:6px;min-height:48px;padding:12px 6px;font-size:14px;font-weight:800;white-space:nowrap}
 html.dock-idle .dock{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
 html.dock-idle .dock:focus-within{transform:none;opacity:1;pointer-events:auto}
 
@@ -2222,7 +2222,7 @@ function showOpenInLine(){
       e.preventDefault();
       if(navigator.share){
         navigator.share({title:title, text:text, url:url}).then(function(){
-          flash('已開啟分享');
+          flash('已分享');
         }).catch(function(err){
           if(err && err.name === 'AbortError') return;   /* 使用者取消，不吵 */
           copyFallback(url);
@@ -2233,9 +2233,9 @@ function showOpenInLine(){
     });
     function copyFallback(url){
       if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(url).then(function(){ flash('已複製連結'); },
-                                                function(){ flash('請長按複製'); });
-      } else { flash('請長按複製'); }
+        navigator.clipboard.writeText(url).then(function(){ flash('已複製'); },
+                                                function(){ flash('長按複製'); });
+      } else { flash('長按複製'); }
     }
   }catch(e){}
 })();
